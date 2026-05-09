@@ -1,0 +1,11 @@
+node_modules
+*.pyc
+__pycache__
+.git
+.gitignore
+README.md
+*.log
+*.mp4
+*.mkv
+*.avi
+.env

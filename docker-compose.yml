@@ -1,0 +1,29 @@
+services:
+  record_rtsp:
+    build: .
+    container_name: cctv_record_rtsp
+    volumes:
+      - ./:/app:rw
+    working_dir: /app
+    command: ["/bin/bash", "-c", "./record_rtsp.sh"]
+    restart: always
+    environment:
+      - TZ=Asia/Kolkata
+
+  upload_and_cleanup:
+    build: .
+    container_name: cctv_upload_and_cleanup
+    volumes:
+      - ./:/app:rw
+    working_dir: /app
+    command: ["/bin/bash", "-c", "./upload_and_cleanup.sh"]
+    restart: always
+    environment:
+      - TZ=Asia/Kolkata
+
+# Optional: set to true to use the host's network namespace, uncomment if scripts
+# need direct access to host network interfaces.
+# networks:
+#   default:
+#     external:
+#       name: host

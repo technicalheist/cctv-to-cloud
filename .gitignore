@@ -1,0 +1,3 @@
+# Ignore recorded and processed video directories
+videos/
+progress/
